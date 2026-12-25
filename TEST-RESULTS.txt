@@ -1,0 +1,17 @@
+test_blank (test_engine.EngineTest.test_blank) ... ok
+test_edit_history (test_engine.EngineTest.test_edit_history) ... ok
+test_extract_and_merge (test_engine.EngineTest.test_extract_and_merge) ... ok
+test_lossless (test_engine.EngineTest.test_lossless) ... ok
+test_numbering_watermark_metadata (test_engine.EngineTest.test_numbering_watermark_metadata) ... ok
+test_ocr (test_engine.EngineTest.test_ocr) ... ok
+test_password (test_engine.EngineTest.test_password) ... ok
+test_range (test_engine.EngineTest.test_range) ... ok
+test_raster_compression_deskew (test_engine.EngineTest.test_raster_compression_deskew) ... ok
+test_rotated_numbering (test_engine.EngineTest.test_rotated_numbering) ... ok
+test_split (test_engine.EngineTest.test_split) ... ok
+test_thumbnail_and_images (test_engine.EngineTest.test_thumbnail_and_images) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.761s
+
+OK

@@ -1,0 +1,23 @@
+PDF Studio 1.0.0 — original application code, AGPL-3.0-or-later.
+You may run, study, modify and redistribute it under the GNU Affero GPL.
+See AGPL-3.0.txt. No warranty.
+
+This distribution contains original source code and an original icon, not
+copies of third-party binary dependencies. Linux Mint supplies the following
+separately; their full Debian/Ubuntu licensing information is located in
+/usr/share/doc/<package>/copyright after installation:
+* Python/CPython (PSF license) — https://www.python.org/
+* Tcl/Tk (BSD-style) — https://www.tcl.tk/
+* PyMuPDF and MuPDF (AGPL v3 or commercial; this project uses AGPL) —
+  https://github.com/pymupdf/PyMuPDF and https://mupdf.com/
+* Pillow (HPND/PIL license) — https://python-pillow.org/
+* Tesseract and optional language data (Apache 2.0) —
+  https://github.com/tesseract-ocr/tesseract
+* TkDND (permissive BSD-style) — https://github.com/petasis/tkdnd
+
+Dependency copyright notices from the test environment are included for
+reference. Your distro's installed copyright files apply to its versions.
+
+Windows adaptation and setup launcher are also AGPL-3.0-or-later.
+TkinterDnD2 (MIT; bundles TkDND) is installed separately from PyPI.
+https://github.com/Eliav2/tkinterdnd2

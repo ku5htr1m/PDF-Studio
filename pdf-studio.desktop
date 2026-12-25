@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=PDF Studio
+Name[sq]=PDF Studio
+Comment=Split, merge, organize and convert PDFs locally
+Comment[sq]=Ndaj, bashko, rendit dhe konverto PDF lokalisht
+Exec=pdf-studio %F
+Icon=pdf-studio
+Terminal=false
+Categories=Office;
+MimeType=application/pdf;image/png;image/jpeg;image/tiff;image/webp;
+StartupNotify=true
+Keywords=PDF;Split;Merge;OCR;Scan;
