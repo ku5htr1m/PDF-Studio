@@ -5,7 +5,7 @@ from dataclasses import replace
 import tkinter as tk
 from tkinter import ttk, filedialog, messagebox, simpledialog
 from PIL import Image, ImageTk
-from . import engine as E
+from . import engine as E, __version__
 UI_FONT = "Segoe UI" if os.name == "nt" else "DejaVu Sans"
 
 TRANSLATIONS = {
@@ -43,6 +43,46 @@ TRANSLATIONS = {
 "Straightens small text-line angles (up to 7°); rasterizes pages, so use OCR afterward if necessary.":"Drejton kënde të vogla të rreshtave (deri në 7°); faqet shndërrohen në imazhe, përdor OCR sipas nevojës.",
 "OCR creates a new image-based PDF with a selectable text layer. Accuracy varies by scan quality.":"OCR krijon një PDF të bazuar në imazhe me tekst të përzgjedhshëm. Saktësia varet nga cilësia e skanimit.",
 "Numbers start at 1 in the exported PDF. Use short watermark text (Latin characters).":"Numrat fillojnë nga 1 në PDF-në e eksportuar. Përdor filigran të shkurtër (shkronja latine).",
+"Update":"Përditëso","Update now":"Përditëso tani","Later":"Më vonë","Close":"Mbyll","Try again":"Provo përsëri",
+"Checking for updates…":"Duke kontrolluar për përditësime…","Contacting kamenica.net":"Duke u lidhur me kamenica.net",
+"You have the latest version":"Ke versionin më të ri","Version":"Versioni","A new version is ready":"Një version i ri është gati",
+"Downloading update…":"Duke shkarkuar përditësimin…","Installing update…":"Duke instaluar përditësimin…",
+"Enter your computer password if asked.":"Shkruaj fjalëkalimin e kompjuterit nëse kërkohet.",
+"Update installed":"Përditësimi u instalua","Restart PDF Studio to use the new version.":"Rinise PDF Studio për ta përdorur versionin e ri.",
+"Restart now":"Rinise tani","Update did not finish":"Përditësimi nuk përfundoi","Open download page":"Hap faqen e shkarkimit",
+"The installer will open and PDF Studio will close.":"Do të hapet instaluesi dhe PDF Studio do të mbyllet.",
+"Merge PDFs":"Bashko PDF","Choose the PDFs to merge":"Zgjidh PDF-të për bashkim","Files are joined":"Skedarët u bashkuan",
+"One file is open. Click Merge PDFs again to add the next one.":"Një skedar është hapur. Kliko përsëri Bashko PDF për ta shtuar tjetrin.",
+"Save them as one PDF now, or drag the pages into a different order first.":"Ruaji tani si një PDF, ose më parë tërhiqi faqet në renditje tjetër.",
+"Arrange first":"Rendit më parë","Save merged PDF":"Ruaj PDF-në e bashkuar","Edit page":"Redakto faqen","Change text":"Ndrysho tekstin","Add text":"Shto tekst","Erase area":"Fshi zonën",
+"Finish":"Përfundo","Next page":"Faqja tjetër","Previous page":"Faqja e mëparshme","Click any text to change it.":"Kliko mbi një tekst për ta ndryshuar.",
+"Click where the new text should start.":"Kliko aty ku duhet të fillojë teksti i ri.","Drag over the part you want to erase.":"Tërhiq mbi pjesën që do ta fshish.",
+"No editable text here (a scan?). You can still add text or erase.":"Këtu nuk ka tekst të redaktueshëm (skanim?). Mund të shtosh tekst ose të fshish.",
+"Text":"Teksti","Size":"Madhësia","Color":"Ngjyra","Black":"E zezë","Blue":"E kaltër","Red":"E kuqe","Delete text":"Fshi tekstin","Save change":"Ruaj ndryshimin",
+"The size must be a number from 4 to 200.":"Madhësia duhet të jetë numër nga 4 deri në 200.",
+"Page changed. Use Undo to go back, Save PDF to keep it.":"Faqja u ndryshua. Zhbëj për ta kthyer, Ruaj PDF për ta ruajtur.",
+"This text overlaps other text, so it cannot be changed safely.":"Ky tekst mbulohet me tekst tjetër, prandaj nuk mund të ndryshohet pa rrezik.",
+"This text cannot be changed in this document.":"Ky tekst nuk mund të ndryshohet në këtë dokument.","Some of these characters cannot be written.":"Disa nga këto shkronja nuk mund të shkruhen.",
+"Merge selected":"Bashko të zgjedhurat","Organize":"Organizo","Files":"Skedarët","Move to start":"Në fillim","Move to end":"Në fund","Reverse order":"Kthe renditjen","Add blank page":"Shto faqe bosh",
+"Select at least two pages first. Hold Ctrl to select several.":"Zgjidh së paku dy faqe. Mbaje Ctrl për të zgjedhur disa.","Which order should the new PDF have?":"Çfarë renditjeje të ketë PDF-ja e re?","Page order":"Renditja e faqeve","Order I clicked":"Si i klikova",
+"Recognise text":"Njih tekstin","This page has no real text":"Kjo faqe nuk ka tekst të vërtetë","Not now":"Jo tani",
+"Its letters are pictures or drawn shapes. PDF Studio can read them so you can change them.":"Shkronjat janë foto ose vizatime. PDF Studio mund t'i lexojë që t'i ndryshosh.",
+"Language of the page":"Gjuha e faqes","English":"Anglisht","Albanian":"Shqip","Both":"Të dyja","Reading the page…":"Duke lexuar faqen…","This can take up to a minute.":"Mund të zgjasë deri në një minutë.",
+"lines found. Click one to change it.":"rreshta u gjetën. Kliko njërin për ta ndryshuar.","No text was found on this page.":"Nuk u gjet tekst në këtë faqe.",
+"Text recognition is not installed. On Linux, install tesseract-ocr and tesseract-ocr-sqi. On Windows, run the PDF Studio setup again and choose OCR.":"Njohja e tekstit nuk është e instaluar. Në Linux instalo tesseract-ocr dhe tesseract-ocr-sqi. Në Windows hape përsëri instaluesin e PDF Studio dhe zgjidh OCR.",
+"About":"Rreth programit","Enter a whole number.":"Shkruaj një numër të plotë.","Replace":"Zëvendëso","This file already exists. Replace it?":"Ky skedar ekziston. Të zëvendësohet?",
+"Could not reach kamenica.net. Check your internet connection.":"Nuk u arrit lidhja me kamenica.net. Kontrollo internetin.",
+"The download was interrupted. Check your internet connection.":"Shkarkimi u ndërpre. Kontrollo internetin.",
+"The download did not match the published file, so it was not installed.":"Skedari i shkarkuar nuk përputhet me atë të publikuar, prandaj nuk u instalua.",
+"Installation was cancelled. Nothing was changed.":"Instalimi u anulua. Asgjë nuk ndryshoi.",
+"The update information is not valid.":"Informacioni i përditësimit nuk është i vlefshëm.",
+"Fit":"Përshtat","Zoom +":"Zmadho","Zoom −":"Zvogëlo","Open website":"Hap faqen","Visit Kamenica.Net":"Vizito Kamenica.Net",
+"This software was made possible by Kushtrim Morina.":"Ky program u mundësua nga Kushtrim Morina.",
+"Free for everyone, from Kamenica.Net. Your documents stay on your computer.":"Falas për të gjithë, nga Kamenica.Net. Dokumentet mbeten në kompjuterin tuaj.",
+"Drop your PDFs here":"Lësho PDF-të këtu","or click to choose files":"ose kliko për të zgjedhur skedarë",
+"Choose your files":"Zgjidh skedarët","Click to choose PDFs or images":"Kliko për të zgjedhur PDF ose imazhe",
+"No page selected":"Asnjë faqe e zgjedhur","Click a page to see it here":"Kliko një faqe për ta parë këtu",
+"Open":"Hap","Save PDF":"Ruaj PDF","selected":"të zgjedhura","pages":"faqe","page":"faqe","Theme":"Pamja","Saved":"U ruajt",
 "Each input gets its own output subfolder. Password-protected files are skipped and reported.":"Çdo skedar ka nëndosjen e vet. Skedarët me fjalëkalim anashkalohen dhe raportohen.",
 }
 
@@ -52,7 +92,7 @@ class App:
         self.lang="en"; self.dark=False; self.zoom=1.0; self.preview_zoom=1.0
         self.cache=collections.OrderedDict(); self.photos={}; self.pending=[]; self.generation=0
         self.busy=False; self.drag_start=None; self.drag_target=None; self.resize_job=None
-        self.root.title("PDF Studio 1.0.2");
+        self.root.title("PDF Studio "+__version__)
         try:
             self.icon= tk.PhotoImage(file=str(Path(__file__).with_name("icon.png"))); self.root.iconphoto(True,self.icon)
         except tk.TclError:pass
@@ -69,14 +109,23 @@ class App:
     def guard(self,fn):
         if self.busy:return
         try: return fn()
-        except Exception as exc: messagebox.showerror(self.t("Error"),str(exc),parent=self.root)
+        except Exception as exc: self.showerror(self.t("Error"),str(exc))
+    # Standard pop-ups; the modern interface replaces these with its own
+    def showerror(self,title,text):messagebox.showerror(title,text,parent=self.root)
+    def showwarning(self,title,text):messagebox.showwarning(title,text,parent=self.root)
+    def showinfo(self,title,text):messagebox.showinfo(title,text,parent=self.root)
+    def askyesno(self,title,text):return messagebox.askyesno(title,text,parent=self.root)
+    def askyesnocancel(self,title,text):return messagebox.askyesnocancel(title,text,parent=self.root)
+    def askstring(self,title,text,**k):return simpledialog.askstring(title,text,parent=self.root,**k)
+    def askinteger(self,title,text,**k):return simpledialog.askinteger(title,text,parent=self.root,**k)
+    def askopenfilenames(self,**k):return filedialog.askopenfilenames(parent=self.root,**k)
+    def asksaveasfilename(self,**k):return filedialog.asksaveasfilename(parent=self.root,**k)
+    def askdirectory(self,**k):return filedialog.askdirectory(parent=self.root,**k)
     def palette(self):
         if self.dark: return dict(bg="#20252c",panel="#272e36",surface="#303944",text="#f1f5f9",muted="#aebdca",border="#43505e",accent="#65c6a7",select="#304e49")
         return dict(bg="#f0f3f5",panel="#ffffff",surface="#f7f9fa",text="#1d2b36",muted="#607384",border="#d8e1e6",accent="#157d66",select="#dbf2e8")
-    def build(self):
-        for widget in self.root.winfo_children():widget.destroy()
-        self.c=self.palette(); c=self.c
-        self.root.configure(bg=c["bg"])
+    def styles(self):
+        c=self.c
         self.style.configure(".",background=c["panel"],foreground=c["text"],font=(UI_FONT,10))
         self.style.configure("TButton",padding=(9,7),background=c["surface"],foreground=c["text"])
         self.style.map("TButton",background=[("active",c["select"])])
@@ -84,6 +133,11 @@ class App:
         self.style.configure("TFrame",background=c["panel"]);self.style.configure("TLabel",background=c["panel"],foreground=c["text"])
         self.style.configure("TEntry",fieldbackground=c["surface"],foreground=c["text"])
         self.style.configure("TCombobox",fieldbackground=c["surface"],foreground=c["text"])
+    def build(self):
+        for widget in self.root.winfo_children():widget.destroy()
+        self.c=self.palette(); c=self.c
+        self.root.configure(bg=c["bg"])
+        self.styles()
         menu=tk.Menu(self.root)
         groups=[
             ("File",[("New project",self.new),("Open / add files",self.open_files),("Save full PDF",self.save_all),("Extract selected",self.extract),("Split into files",self.split)]),
@@ -140,6 +194,9 @@ class App:
         self.preview.bind("<Configure>",lambda e:self.schedule_preview())
         self.preview.bind("<Button-4>",lambda e:self.preview.yview_scroll(-3,"units"));self.preview.bind("<Button-5>",lambda e:self.preview.yview_scroll(3,"units"))
         self.status=tk.StringVar(value=self.t("Ready"));ttk.Label(self.root,textvariable=self.status,padding=(15,6)).pack(fill="x")
+        self.register_drop()
+        self.redraw()
+    def register_drop(self):
         self.dnd=False
         try:
             if hasattr(self.canvas,"drop_target_register"):
@@ -152,7 +209,6 @@ class App:
                 self.root.tk.call("bind",self.canvas._w,"<<Drop>>",cmd+" %D")
             self.dnd=True
         except tk.TclError:pass
-        self.redraw()
     def drop_files(self, data):
         if not self.busy:self.add_files(self.root.tk.splitlist(data))
         return "copy"
@@ -261,17 +317,17 @@ class App:
     def scope(self):
         self.need()
         if not self.selected or len(self.selected)==len(self.project.pages):return list(range(len(self.project.pages)))
-        answer=messagebox.askyesnocancel(self.t("Choose pages to process"),self.t("Selected pages")+"?\n"+self.t("All pages")+" = No",parent=self.root)
+        answer=self.askyesnocancel(self.t("Choose pages to process"),self.t("Selected pages")+"?\n"+self.t("All pages")+" = No")
         if answer is None:return None
         return sorted(self.selected) if answer else list(range(len(self.project.pages)))
     def select_all(self):self.selected=set(range(len(self.project.pages)));self.redraw()
     def clear_selection(self):self.selected.clear();self.redraw()
     def invert(self):self.selected=set(range(len(self.project.pages)))-self.selected;self.redraw()
     def range_select(self):
-        self.need();r=simpledialog.askstring(self.t("Page range"),self.t("Enter page numbers, e.g. 1-3, 5"),parent=self.root)
+        self.need();r=self.askstring(self.t("Page range"),self.t("Enter page numbers, e.g. 1-3, 5"))
         if r is not None:self.selected=set(E.parse_range(r,len(self.project.pages)));self.redraw()
     def open_files(self):
-        paths=filedialog.askopenfilenames(title=self.t("Open files"),filetypes=[("PDF / images","*.pdf *.PDF *.png *.jpg *.jpeg *.tif *.tiff *.webp *.bmp *.PNG *.JPG *.JPEG *.TIF *.TIFF *.WEBP *.BMP"),("All files","*")],parent=self.root)
+        paths=self.askopenfilenames(title=self.t("Open files"),filetypes=[("PDF / images","*.pdf *.PDF *.png *.jpg *.jpeg *.tif *.tiff *.webp *.bmp *.PNG *.JPG *.JPEG *.TIF *.TIFF *.WEBP *.BMP"),("All files","*")])
         if paths:self.add_files(paths)
     def add_files(self,paths):
         count=0;errors=[]
@@ -279,19 +335,19 @@ class App:
             try:
                 try:self.project.add(p)
                 except PermissionError:
-                    pw=simpledialog.askstring(self.t("Password"),self.t("File password")+": "+Path(p).name,show="*",parent=self.root)
+                    pw=self.askstring(self.t("Password"),self.t("File password")+": "+Path(p).name,show="*")
                     if pw is None:continue
                     self.project.add(p,pw)
                 count+=1
             except Exception as e:errors.append(f"{Path(p).name}: {e}")
         self.selected.clear();self.redraw();self.status.set(f"{count} file(s) added. "+self.t("Source files are never changed."))
-        if errors:messagebox.showwarning(self.t("Error"),"\n".join(errors),parent=self.root)
+        if errors:self.showwarning(self.t("Error"),"\n".join(errors))
     def new(self):
-        if self.project.pages and not messagebox.askyesno(self.t("New project"),self.t("Discard the current project?"),parent=self.root):return
+        if self.project.pages and not self.askyesno(self.t("New project"),self.t("Discard the current project?")):return
         self.project.close();self.cache.clear();self.selected.clear();self.anchor=None;self.redraw()
     def quit(self):
         if self.busy:return
-        if self.project.pages and not messagebox.askyesno("PDF Studio",self.t("Discard the current project?"),parent=self.root):return
+        if self.project.pages and not self.askyesno("PDF Studio",self.t("Discard the current project?")):return
         self.project.close();self.root.destroy()
     def undo(self):self.project.undo();self.selected.clear();self.anchor=None;self.redraw()
     def redo(self):self.project.redo();self.selected.clear();self.anchor=None;self.redraw()
@@ -313,8 +369,8 @@ class App:
         self.project.apply(ids,lambda r:replace(r,crop=margins));self.redraw()
     def reset_crop(self):self.project.apply(self.sel(),lambda r:replace(r,crop=(0,0,0,0)));self.redraw()
     def ask_pdf(self,name):
-        return filedialog.asksaveasfilename(title=self.t("Save PDF"),initialfile=name,defaultextension=".pdf",filetypes=[("PDF","*.pdf")],parent=self.root)
-    def folder(self):return filedialog.askdirectory(title=self.t("Choose folder"),parent=self.root)
+        return self.asksaveasfilename(title=self.t("Save PDF"),initialfile=name,defaultextension=".pdf",filetypes=[("PDF","*.pdf")])
+    def folder(self):return self.askdirectory(title=self.t("Choose folder"))
     def work(self,fn,on_done=None):
         if self.busy:return
         self.busy=True;self.status.set(self.t("Working…"))
@@ -333,8 +389,8 @@ class App:
             if ok:
                 self.status.set(self.t("Done"))
                 if on_done:on_done(result)
-                else:messagebox.showinfo(self.t("Done"),str(result),parent=self.root)
-            else:self.status.set(self.t("Error"));messagebox.showerror(self.t("Error"),result,parent=self.root)
+                else:self.showinfo(self.t("Done"),str(result))
+            else:self.status.set(self.t("Error"));self.showerror(self.t("Error"),result)
             self.redraw()
         self.root.after(100,poll)
     def output(self,ids,**kw):
@@ -345,7 +401,7 @@ class App:
     def split(self):
         ids=self.scope()
         if ids is None:return
-        chunk=simpledialog.askinteger(self.t("Split into files"),self.t("Pages per file"),initialvalue=1,minvalue=1,parent=self.root)
+        chunk=self.askinteger(self.t("Split into files"),self.t("Pages per file"),initialvalue=1,minvalue=1)
         if not chunk:return
         folder=self.folder()
         if folder:self.work(lambda:f"{len(E.split(self.project,folder,ids,chunk))} PDF files saved in {folder}")
@@ -389,14 +445,14 @@ class App:
         if v:self.output(ids,number=v[0]=="Yes",watermark=v[1])
     def protect(self):
         self.need()
-        pw=simpledialog.askstring(self.t("Password"),self.t("New PDF password"),show="*",parent=self.root)
+        pw=self.askstring(self.t("Password"),self.t("New PDF password"),show="*")
         if not pw:return
-        again=simpledialog.askstring(self.t("Password"),self.t("Confirm password"),show="*",parent=self.root)
+        again=self.askstring(self.t("Password"),self.t("Confirm password"),show="*")
         if pw!=again:raise ValueError("Passwords do not match.")
         self.output(None,password=pw)
     def unlock(self):
         self.need()
-        if messagebox.askyesno(self.t("Save unlocked PDF"),self.t("Save all pages without a password?"),parent=self.root):self.output(None)
+        if self.askyesno(self.t("Save unlocked PDF"),self.t("Save all pages without a password?")):self.output(None)
     def metadata(self):
         self.need();fields=E.META_FIELDS[:6]
         v=self.options("Edit metadata",[(k,self.project.metadata.get(k,"")) for k in fields])
@@ -405,13 +461,13 @@ class App:
         ids=self.scope()
         if ids is None:return
         def done(found):
-            if not found:messagebox.showinfo(self.t("Done"),"No likely blank pages found.");return
+            if not found:self.showinfo(self.t("Done"),"No likely blank pages found.");return
             self.selected=set(found)
-            if messagebox.askyesno(self.t("Remove blank pages"),"Likely blank pages: "+", ".join(str(i+1) for i in found)+". Remove?"):
+            if self.askyesno(self.t("Remove blank pages"),"Likely blank pages: "+", ".join(str(i+1) for i in found)+". Remove?"):
                 self.project.delete(found);self.selected.clear()
         self.work(lambda:E.blank_indices(self.project,ids),done)
     def batch(self):
-        paths=filedialog.askopenfilenames(title=self.t("Open files"),filetypes=[("PDF","*.pdf *.PDF")],parent=self.root)
+        paths=self.askopenfilenames(title=self.t("Open files"),filetypes=[("PDF","*.pdf *.PDF")])
         if not paths:return
         v=self.options("Batch processing",[("Operation",("Split pages","Lossless compression","Export PNG","OCR English","OCR Albanian")),("Resolution (DPI)","200")],"Each input gets its own output subfolder. Password-protected files are skipped and reported.")
         if not v:return
@@ -434,9 +490,9 @@ class App:
         self.work(task)
     def dependencies(self):
         langs=E.ocr_languages()
-        messagebox.showinfo(self.t("Dependencies"),f"Python {sys.version.split()[0]}\nPyMuPDF {E.fitz.VersionBind}\nTk {tk.TkVersion}\nTesseract languages: {', '.join(langs) or 'not installed'}\nFile drag-and-drop: {'available' if self.dnd else 'not available (tkdnd optional)'}\n\nAlbanian OCR: install tesseract-ocr-sqi.",parent=self.root)
+        self.showinfo(self.t("Dependencies"),f"Python {sys.version.split()[0]}\nPyMuPDF {E.fitz.VersionBind}\nTk {tk.TkVersion}\nTesseract languages: {', '.join(langs) or 'not installed'}\nFile drag-and-drop: {'available' if self.dnd else 'not available (tkdnd optional)'}\n\nAlbanian OCR: install tesseract-ocr-sqi.")
     def help(self):
-        messagebox.showinfo("PDF Studio","Add PDFs or images to append their pages. Select thumbnails with click, Ctrl-click or Shift-click. Drag to reorder, or use Move. Save full PDF merges all pages. Extract selected saves only selected pages. Tools that ask scope can process all or selected pages.\n\nCtrl+O Open · Ctrl+S Save · Ctrl+E Extract · Ctrl+Z Undo · Ctrl+Y Redo · Ctrl+A All · Delete Remove.\n\nOriginal files are never modified. Saving builds a new PDF; links, bookmarks, forms and signatures are not guaranteed to be retained. OCR and raster tools make new image-based documents.\n\nNo network services are used.",parent=self.root)
+        self.showinfo("PDF Studio","Merge PDFs joins several files into one. Merge selected saves the selected pages as one PDF, in page order or in the order you clicked them (Ctrl+click). Organize arranges pages or whole files. Drag the handle beside the preview to resize it; double-click it for the usual size. Edit page changes, adds or erases text on a page. Recognise text (in Edit page) reads letters that are pictures or drawn shapes, so you can change them. Add PDFs or images to append their pages. Select thumbnails with click, Ctrl-click or Shift-click. Drag to reorder, or use Move. Save full PDF merges all pages. Extract selected saves only selected pages. Tools that ask scope can process all or selected pages.\n\nCtrl+O Open · Ctrl+S Save · Ctrl+E Extract · Ctrl+Z Undo · Ctrl+Y Redo · Ctrl+A All · Delete Remove.\n\nOriginal files are never modified. Saving builds a new PDF; links, bookmarks, forms and signatures are not guaranteed to be retained. OCR and raster tools make new image-based documents.\n\nYour documents never leave this computer. The app connects to kamenica.net only when you click Update.\n\nMade possible by Kushtrim Morina · Kamenica.Net")
     def options(self,title,fields,note=""):
         dialog=tk.Toplevel(self.root);dialog.title(self.t(title));dialog.transient(self.root);dialog.resizable(False,False)
         box=ttk.Frame(dialog,padding=18);box.pack(fill="both",expand=True)
@@ -460,15 +516,26 @@ class App:
 
 def main():
     parser=argparse.ArgumentParser(description="PDF Studio: offline PDF desktop editor")
-    parser.add_argument("files",nargs="*");parser.add_argument("--check",action="store_true")
+    parser.add_argument("files",nargs="*");parser.add_argument("--check",action="store_true");parser.add_argument("--classic",action="store_true",help="use the plain interface")
     args=parser.parse_args()
     if args.check:
-        print("PDF Studio 1.0.2; PyMuPDF",E.fitz.VersionBind,"; OCR languages:",", ".join(E.ocr_languages()));return
+        print("PDF Studio "+__version__+"; PyMuPDF",E.fitz.VersionBind,"; OCR languages:",", ".join(E.ocr_languages()));return
+    if os.name=="nt":
+        try:
+            import ctypes;ctypes.windll.shcore.SetProcessDpiAwareness(1)
+        except Exception:pass
     try:
         from tkinterdnd2 import TkinterDnD
         root=TkinterDnD.Tk()
     except (ImportError,RuntimeError,tk.TclError):
         root=tk.Tk()
-    App(root,args.files);root.mainloop()
+    if args.classic:App(root,args.files)
+    else:
+        try:
+            from .modern import ModernApp
+            ModernApp(root,args.files)
+        except Exception:
+            traceback.print_exc();App(root,args.files)
+    root.mainloop()
 
 if __name__=="__main__":main()

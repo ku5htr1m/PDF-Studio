@@ -31,7 +31,7 @@ jobs:
       - name: Save unsigned build
         uses: actions/upload-artifact@v4
         with:
-          name: PDF-Studio-1.0.2-Windows-unsigned
+          name: PDF-Studio-1.4.0-Windows-unsigned
           path: |
             release/*.exe
             dist/PDFStudio/PDFStudio.exe

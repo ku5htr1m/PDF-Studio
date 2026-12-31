@@ -1,5 +1,5 @@
 #define MyAppName "PDF Studio"
-#define MyAppVersion "1.0.2"
+#define MyAppVersion "1.4.0"
 #define MyAppPublisher "Kamenica.Net"
 
 [Setup]
@@ -16,7 +16,7 @@ ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0.22000
 OutputDir=..\release
-OutputBaseFilename=PDF-Studio-1.0.2-Windows-x64-Setup
+OutputBaseFilename=PDF-Studio-1.4.0-Windows-x64-Setup
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
@@ -25,9 +25,9 @@ UninstallDisplayIcon={app}\PDFStudio.exe
 VersionInfoCompany={#MyAppPublisher}
 VersionInfoDescription=PDF Studio offline PDF editor installer
 VersionInfoProductName={#MyAppName}
-VersionInfoVersion=1.0.2.0
-VersionInfoProductVersion=1.0.2.0
-VersionInfoProductTextVersion=1.0.2
+VersionInfoVersion=1.4.0.0
+VersionInfoProductVersion=1.4.0.0
+VersionInfoProductTextVersion=1.4.0
 
 [Files]
 Source: "..\dist\PDFStudio\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs ignoreversion

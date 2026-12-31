@@ -1,0 +1,30 @@
+name: Build and test Linux package
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install distribution dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-tk python3-fitz python3-pil python3-pil.imagetk tesseract-ocr tesseract-ocr-eng tesseract-ocr-sqi
+      - name: Test engine and build
+        run: |
+          /usr/bin/python3 -m unittest discover -s tests -v
+          /usr/bin/python3 -m pdfstudio.app --check
+          bash build.sh
+          dpkg-deb --info dist/PDF-Studio.deb
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PDF-Studio-1.4.0-Linux
+          path: dist/
+          if-no-files-found: error

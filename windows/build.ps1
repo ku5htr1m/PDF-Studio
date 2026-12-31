@@ -15,7 +15,7 @@ Check-Exit
 python -m PyInstaller --noconfirm --clean --onedir --windowed --name PDFStudio `
     --paths . --icon pdfstudio/icon.ico --version-file windows/version_info.txt `
     --collect-all pymupdf --collect-all tkinterdnd2 `
-    --add-data 'pdfstudio/icon.png;pdfstudio' windows/launcher.py
+    --add-data 'pdfstudio/icon.png;pdfstudio' --add-data 'pdfstudio/fonts;pdfstudio/fonts' windows/launcher.py
 Check-Exit
 
 # Test launch the GUI-independent check from the actual frozen executable.

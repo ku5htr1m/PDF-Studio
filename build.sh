@@ -10,12 +10,12 @@ PKG="$WORK/pkg"
 mkdir -p "$PKG/DEBIAN" "$PKG/usr/share/pdf-studio" "$PKG/usr/bin" "$PKG/usr/share/applications" "$PKG/usr/share/icons/hicolor/256x256/apps" "$PKG/usr/share/doc/pdf-studio-local"
 cat > "$PKG/DEBIAN/control" <<'CONTROL'
 Package: pdf-studio-local
-Version: 1.0.2
+Version: 1.4.0
 Section: graphics
 Priority: optional
 Architecture: all
-Depends: python3 (>= 3.10), python3-tk, python3-fitz, python3-pil, python3-pil.imagetk
-Recommends: tkdnd, tesseract-ocr, tesseract-ocr-eng, tesseract-ocr-sqi
+Depends: python3 (>= 3.10), python3-tk, python3-fitz, python3-pil, python3-pil.imagetk, tesseract-ocr, tesseract-ocr-eng, tesseract-ocr-sqi
+Recommends: zenity, fonts-liberation, tkdnd
 Maintainer: PDF Studio Local Project <local@localhost>
 Description: Offline desktop PDF toolkit
  Split, merge, organize, export, encrypt and OCR PDF files locally.

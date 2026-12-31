@@ -1,4 +1,4 @@
-PDF Studio 1.0.0 — original application code, AGPL-3.0-or-later.
+PDF Studio 1.4.0 — original application code, AGPL-3.0-or-later.
 You may run, study, modify and redistribute it under the GNU Affero GPL.
 See AGPL-3.0.txt. No warranty.
 
@@ -18,6 +18,5 @@ separately; their full Debian/Ubuntu licensing information is located in
 Dependency copyright notices from the test environment are included for
 reference. Your distro's installed copyright files apply to its versions.
 
-Windows adaptation and setup launcher are also AGPL-3.0-or-later.
-TkinterDnD2 (MIT; bundles TkDND) is installed separately from PyPI.
-https://github.com/Eliav2/tkinterdnd2
+Inter font (SIL Open Font License 1.1), subset of Regular, SemiBold and Bold,
+included in pdfstudio/fonts. https://rsms.me/inter/ See Inter-OFL.txt.

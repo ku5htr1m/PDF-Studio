@@ -1,7 +1,49 @@
-# PDF Studio 1.0 — Linux Mint
-An original offline desktop PDF toolkit. No accounts, telemetry, API calls,
-subscriptions or network connections are made by the application. It operates
+# PDF Studio 1.4 — Linux Mint
+An original desktop PDF toolkit. No accounts, telemetry or subscriptions. The
+only network connection is the Update button, when you click it. It operates
 on your local files and launches only local Tesseract for OCR.
+
+## What is new in 1.4.0
+- Recognise text (in Edit page): reads pages whose letters are pictures or
+  drawn shapes, so lines can be changed. Only the changed words are redrawn, in
+  a similar standard font. Drawn letters are removed from the page; letters in a
+  picture are covered with the colour around them and stay underneath. Check
+  the recognised words. Runs on your computer with Tesseract.
+
+## What is new in 1.3.1
+- Drag the handle beside the preview to resize it; double-click it for the
+  usual size. The width is remembered.
+
+## What is new in 1.3.0
+- Merge selected: saves the selected pages as one PDF, in page order or in the
+  order you clicked them (Ctrl+click).
+- Organize: a full-window view to arrange pages or whole files by dragging,
+  move to start or end, reverse the order and add blank pages.
+
+## What is new in 1.2.1
+- Changed text keeps the style of the original letters more reliably.
+
+## What is new in 1.2.0
+- Merge PDFs button: choose files, then save them as one PDF or arrange first.
+- Edit page: click a line of text to change or delete it, add new text, or
+  erase an area. Undo works; source files are never changed. Changed text uses
+  a similar standard font, one line at a time, so text does not flow to the
+  next line. Scans have no editable text. Fillable form fields are not edited.
+
+## What is new in 1.1.1
+- On Linux, opening and saving use the desktop's own file window (zenity).
+- Questions, passwords, options and messages use the modern design.
+- Slightly larger button text.
+
+## What is new in 1.1.0
+- New modern interface (light and dark). The previous plain interface is still
+  available with: pdf-studio --classic. It also opens by itself if the modern
+  one cannot be drawn.
+- Update button: contacts kamenica.net ONLY when clicked, shows what is new,
+  and installs only after you confirm. The download must match the published
+  size and SHA-256. Documents and their names are never sent.
+- Language and theme are remembered. Kamenica.Net link and About window.
+- Made possible by Kushtrim Morina, Kamenica.Net.
 
 ## Install (recommended)
 Target: Linux Mint 22.x on x86-64 (Ubuntu 24.04 base). Mint 21.x may work,
@@ -130,16 +172,13 @@ The application is AGPL-3.0-or-later; see LICENSES. You are free to modify it
 and keep it independent of any service.
 
 ## Testing / limitations
-12 core engine tests passed using Python 3.12, PyMuPDF 1.26.6, Pillow 13,
-and Tesseract English on a Debian 13 build environment. Core tested:
-range parsing, extraction/merge, split, page edit history, crop/rotation,
-image import/export, encryption/decryption, metadata/stamps, blank detection,
-lossless and raster compression, deskew and English OCR.
-The desktop GUI could not be launched in this environment because the local
-X display is unavailable and socket creation is prohibited. Linux Mint
-installation, drag-and-drop, interactive UI, and Albanian language data were
-not runtime-tested here. Try the package with noncritical sample files first.
-Do not treat the engine tests as a guarantee that the application is bug-free.
+The interface was exercised with a stand-in for the Tk window toolkit:
+painting, clicks, selection, drag reorder, zoom, dialogs, and the update checks
+(wrong size, wrong checksum, wrong address, offline). Version 1.1.0 was
+opened by its owner on Linux Mint; later versions have not been run on a
+real desktop by the builder; the page editing code was tested with the
+real PyMuPDF 1.26.3, but not with the older version in Linux Mint, and the Windows build has not been run on Windows. The PDF engine is unchanged
+from 1.0.1; its tests were not repeated for this build. Try sample files first.
 
 ## Udhëzime të shkurtra (shqip)
 Shkarko skedarin DEB dhe instaloje me komandën:
