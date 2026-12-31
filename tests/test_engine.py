@@ -75,7 +75,7 @@ class EngineTest(unittest.TestCase):
         with fitz.open(output) as d:
             self.assertEqual(len(d),1);self.assertEqual(d[0].get_text().strip(),"");self.assertTrue(d[0].get_images())
         im=Image.new("RGB",(600,600),"white");draw=ImageDraw.Draw(im)
-        f=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",22)
+        f=ImageFont.truetype(str(Path(__file__).resolve().parents[1] / "pdfstudio" / "fonts" / "Inter-Regular.otf"),22)
         for y in range(80,500,45):draw.text((50,y),"The quick brown fox jumps",font=f,fill="black")
         _,angle=E.deskew_image(im.rotate(4,fillcolor="white"))
         self.assertLess(abs(angle+4),1.6)
